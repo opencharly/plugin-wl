@@ -69,7 +69,7 @@ the host**, not in the venue.
 - `charly.yml` — the root project manifest (`discover: candy` only); the
   `wl-skill` and `wl-overlay-skill` `skill:` entities live in the candy manifest
   `candy/plugin-wl/charly.yml`.
-- `.github/workflows/tag-on-merge.yml` — CalVer tag + `CHANGELOG/` on merge.
+- `.github/workflows/tag-on-merge.yml` — the CalVer tag at every merge commit.
 
 ## Related
 
