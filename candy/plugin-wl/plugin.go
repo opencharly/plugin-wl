@@ -46,7 +46,8 @@ func NewProvider() pb.ProviderServer { return &provider{} }
 // verb method enum + the input/window/artifact modifiers — the wl-exclusive fields that
 // left core #Op in the schema-compaction cutover).
 func NewMeta() pb.PluginMetaServer {
-	return sdk.NewMeta("2026.187.1200",
+	return sdk.NewMeta(
 		[]sdk.ProvidedCapability{{Class: "verb", Word: "wl", InputDef: "#WlInput"}},
-		schemaFS)
+		schemaFS,
+	)
 }
