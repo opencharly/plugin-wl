@@ -11,15 +11,15 @@
 //     base (base ++ plugin) and validates every authored `wl` step's plugin_input
 //     against #WlInput.
 //
-// Every wl-EXCLUSIVE field lives here (they left core #Op in the schema-compaction
-// cutover): the verb `method` enum (the former core #WlMethod, 38 methods incl. the
-// overlay-*/sway-* nested ones) plus the input/window/artifact modifiers
-// (x/y/x2/y2/button/direction/amount/target/text/key/combo/action/query/command +
-// artifact/artifact_min_bytes/artifact_min_dimensions/artifact_not_uniform/
-// artifact_contains_text).
-// `command` — the argv for `exec` / `sway-msg` — is ABSORBED from the former shared
-// #Op command modifier (the residual #Op `command` field is the command plugin's
-// internal rehydration target, never wl's). The step's shared modifiers stay on
+// Every wl-EXCLUSIVE field lives here, not on core #Op: the verb `method`
+// enum (38 methods incl. the overlay-*/sway-* nested ones) plus the
+// input/window/artifact modifiers
+// (x/y/x2/y2/button/direction/amount/target/text/key/combo/action/query/command
+// +
+// artifact/artifact_min_bytes/artifact_min_dimensions/artifact_not_uniform/artifact_contains_text).
+// `command` — the argv for `exec` / `sway-msg` — is wl's own field (the #Op
+// `command` field is the command plugin's internal rehydration target, never
+// wl's). The step's shared modifiers stay on
 // #Op, read off the marshalled step Op: the exit_status/stdout/stderr matchers
 // (sdk.VerbVerdict).
 //
@@ -27,7 +27,7 @@
 // the SDK's serve-side check) AND splices onto the base (base ++ plugin is a
 // def-name collision check, not a base-reference resolver).
 #WlInput: {
-	// method — the wl verb method (the former core #WlMethod enum).
+	// method — the wl verb method.
 	method: "status" | "toplevel" | "windows" | "geometry" | "xprop" | "atspi" | "screenshot" | "ocr" | "clipboard" | "click" | "double-click" | "mouse" | "scroll" | "drag" | "type" | "key" | "key-combo" | "focus" | "close" | "fullscreen" | "minimize" | "exec" | "resolution" | "overlay-list" | "overlay-status" | "overlay-show" | "overlay-hide" | "hypr-monitors" | "hypr-clients" | "hypr-layers" | "hypr-workspaces" | "hypr-systeminfo" | "hypr-dispatch" | "hypr-eval" | "sway-tree" | "sway-workspaces" | "sway-outputs" | "sway-msg" | "sway-focus" | "sway-move" | "sway-resize" | "sway-layout" | "sway-workspace" | "sway-kill" | "sway-floating" | "sway-reload"
 	// x/y — desktop-absolute pointer coordinates (click/double-click/mouse/scroll/drag).
 	x?: int @go(,type=int)
@@ -58,8 +58,7 @@
 	action?: string
 	// query — the atspi find/click element query (name / role / "name:role").
 	query?: string
-	// command — the argv for `exec` / `sway-msg` (absorbed from the former shared
-	// #Op command modifier).
+	// command — the argv for `exec` / `sway-msg`.
 	command?: string
 	// artifact — the host path a `screenshot` writes its PNG to.
 	artifact?: string

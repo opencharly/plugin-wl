@@ -7,14 +7,11 @@ plugin-wl:
             clipboard — the methods) over go-plugin gRPC via the charly plugin SDK
             (github.com/opencharly/sdk). charly's loader fetches this candy's repo, go-builds the
             provider binary on the HOST, and serves it OUT-OF-PROCESS via LocalTransport — so
-            the Wayland/sway driver lives HERE, out of charly's core check surface. wl is the
-            LAST live-container verb to leave the core: after it, ZERO check verbs are
-            compiled-in. The wl-exclusive fields live in the plugin's OWN #WlInput
-            (schema/wl.cue): the verb `method` enum (the former core #WlMethod, incl. the
+            the Wayland/sway driver lives HERE, out of charly's core check surface. The wl-exclusive fields live in the plugin's OWN #WlInput
+            (schema/wl.cue): the verb `method` enum (incl. the
             overlay-*/sway-* nested methods) plus
             x/y/x2/y2/button/direction/amount/target/text/key/combo/command/action/query and
-            the artifact validators — `command` (the exec / sway-msg argv) absorbed from the
-            former shared #Op command modifier; the plugin decodes them from the step's
+            the artifact validators — `command` (the exec / sway-msg argv); the plugin decodes them from the step's
             desugared plugin_input, and only the genuinely shared step matchers still ride
             core #Op. It dispatches through the provider registry exactly like a built-in
             (ResolveVerb → grpcProvider → invokeVerbProvider hands it the full #Op).
