@@ -66,7 +66,7 @@ the host**, not in the venue.
   `compositor.go` (per-compositor routing), `hyprland_layers.go`, `atspi.go`,
   `provider.go` / `plugin.go`, `schema/wl.cue` (the self-contained `#WlInput`),
   `params/cue_types_gen.go`, `cmd/serve/main.go`.
-- `charly.yml` — the root project manifest (`discover: candy` only); the
+- `charly.yml` — the root project manifest (`discover: candy`, `plugin:`); the
   `wl-skill` and `wl-overlay-skill` `skill:` entities live in the candy manifest
   `candy/plugin-wl/charly.yml`.
 - `.github/workflows/tag-on-merge.yml` — the CalVer tag at every merge commit.
